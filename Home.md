@@ -156,6 +156,10 @@ hs > terminate
 15982: 18:57:55 [INFO] Terminating agent#i-2f5d9349...
 ```
 
+## Detailed Configuration and Pro Tips
+
+Check out the pages and [[Pro Tips|Pro Tips]] for detailed configuration guides and useful tips.
+
 ## Hailstorm Web
 Open your browser to [http://localhost:8080/](http://localhost:8080/) to open the Web user interface. This is an
 experimental version that gets most of the job done, but the CLI has lots more flags to control your tests.
