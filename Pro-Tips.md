@@ -37,10 +37,11 @@ Suppose you generate 10 requests for a page and get the following response times
 
 Given this breakup of the response time for this page will be reported as follows (s - second):
 
----------------|--------------|---------------|---------------|--------------
-**Interval**   | Less than 1s | From 1s to 3s | From 3s to 5s | Over 5s
-**Count**      | 2            | 3             | 3             | 3
-**Percentage** | 20%          | 20%           | 30%           | 30%
+```
+Interval   | Less than 1s | From 1s to 3s | From 3s to 5s | Over 5s
+Count      | 2            | 3             | 3             | 3
+Percentage | 20%          | 20%           | 30%           | 30%
+```
 
 You can add/remove more intervals using the ``samples_breakup_interval`` property:
 ```ruby
