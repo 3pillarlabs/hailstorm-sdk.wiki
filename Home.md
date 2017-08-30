@@ -156,9 +156,16 @@ hs > terminate
 15982: 18:57:55 [INFO] Terminating agent#i-2f5d9349...
 ```
 
-## Detailed Configuration and Pro Tips
+## Further Resources
 
-Check out the pages and [[Pro Tips|Pro Tips]] for detailed configuration guides and useful tips.
+* [[Pro Tips|Pro Tips]]
+* [[Adding JMeter plans to your project|JMeter Configuration]]
+* [[Using Amazon EC2 for load generation|Amazon EC2 for Load Generation]]
+* [[Using physical machines for load generation|Physical Machines for Load Generation]]
+* [[Adding one or more servers for resource monitoring|Nmon Configuration for Server Monitoring]]
+* [[Executing performance tests|Running Tests]]
+* [[Commands Reference|Commands Reference]]
+* [[Installing Hailstorm on an Amazon instance|Hailstorm Application Suite on EC2]]
 
 ## Hailstorm Web
 Open your browser to [http://localhost:8080/](http://localhost:8080/) to open the Web user interface. This is an
