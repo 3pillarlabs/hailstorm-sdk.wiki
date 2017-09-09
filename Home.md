@@ -170,4 +170,4 @@ hs > terminate
 ## Hailstorm Web
 Open your browser to [http://localhost:8080/](http://localhost:8080/) to open the Web user interface. This is an
 experimental version that gets most of the job done, but the CLI has lots more flags to control your tests.
-![Hailstorm Web](assets/img/Hailstorm_Web_Home.png)
+![Hailstorm Web](https://s3.amazonaws.com/brickred-perftest/screen-shots/hailstorm_web_home-medium.png)
