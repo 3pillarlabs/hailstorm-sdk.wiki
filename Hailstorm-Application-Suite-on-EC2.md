@@ -18,11 +18,7 @@ aws_access_key_id = <YOUR ACCESS KEY ID>
 aws_secret_access_key = <YOUR AWS SECRET ACCESS KEY>
 ```
 
-Once this is setup, you need to edit the Vagrant ``aws`` block to modify:
-- ec2.keypair_name
-- ec2.security_groups
-- ec2.subnet_id (optional)
-- override.ssh.private_key_path
+Once this is setup, create a copy of ``vagrant-aws-sample.yml`` and name the copy as ``vagrant-aws.yml``. Fill the values that are not commented out, and optionally modify the defaults (such as ``region``) if needed.
 
 ```bash
 vagrant up aws --provider aws
