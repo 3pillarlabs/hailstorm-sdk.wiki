@@ -3,7 +3,43 @@
 This guide will walk you through the steps for setting up multiple physical machines, most likely in your data center, for load generation. Your data center machines need not to be necessarily available on the same network, but all machines should be accessible from your Hailstorm host machine. Only Linux has been tested as the load generation OS, though any
 POSIX based OS should work.
 
-## Physical machine configuration and setup
+## Docker
+
+The most consistent way to set up the physical nodes for load generation is to build and run Docker containers
+on a multi-node overlay network. This will enable Hailstorm to connect with SSH on each container and use them
+as load agents. However, this uses an insecure way for communication because the private key file is public. This
+should not be a concern as long as the physical nodes are inaccessible from the world.
+
+### Build the container
+```bash
+cd hailstorm-gem/resources
+docker build -t hailstorm-data-center-node:latest .
+```
+
+### Hailstorm Configuration
+
+Copy the private key ``hailstorm-gem/resources/insecure`` to the project ``config`` directory.
+```bash
+cp hailstorm-gem/resources/insecure /path/to/project/config/insecure_key.pem
+```
+
+The ``:data_center`` symbol denotes a cluster of physical machines that are intended for load generation.
+```ruby
+Hailstorm.application.config do |config|
+  # Data Center Configuration
+  config.clusters(:data_center) do |cluster|
+    # comma separated IP addresses of docker containers
+    cluster.machines      = ['172.20.2.31', '172.20.2.17', '172.20.2.18']
+    cluster.user_name     = 'root'
+    # Key file from hailstorm-gem/resources, copy this to <project>/config
+    cluster.ssh_identity  = 'insecure_key'
+    # cluster.title is optional, used for reporting
+    cluster.title         = 'Itou'
+  end
+end
+```
+
+## Native Operating System
 
 ### Public Key Authentication
 
@@ -52,7 +88,7 @@ jmeter.save.saveservice.hostname=true
 jmeter.save.saveservice.thread_counts=true
 ```
 
-## Hailstorm configuration
+### Hailstorm configuration
 
 The ``:data_center`` symbol denotes a cluster of physical machines that are intended for load generation.
 ```ruby
