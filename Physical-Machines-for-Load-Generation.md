@@ -102,6 +102,8 @@ Hailstorm.application.config do |config|
     cluster.ssh_identity  = 'hailstorm.pem'
     # cluster.title is optional, used for reporting
     cluster.title         = 'Manu'
+    # Optional, specify non-standard SSH port. Should be the same for all machines.
+    # cluster.ssh_port = 8022
   end
 end
 ```
