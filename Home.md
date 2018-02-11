@@ -23,9 +23,8 @@ You can create your first project with a few simple steps as outlined below.
 SSH to the VM and create the project (*getting_started*).
 ```bash
 ~ vagrant ssh dev
-
-$ rvm use ext-jruby-1.7.19@hailstorm
-$ /vagrant/hailstorm-gem/bin/hailstorm -g /vagrant/hailstorm-gem getting_started
+# On the guest VM
+$ hailstorm-cli getting_started
 ```
 
 This will create the following application directory structure and files -
