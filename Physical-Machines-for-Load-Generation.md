@@ -10,17 +10,16 @@ on a multi-node overlay network. This will enable Hailstorm to connect with SSH 
 as load agents. However, this uses an insecure way for communication because the private key file is public. This
 should not be a concern as long as the physical nodes are inaccessible from the world.
 
-### Build the container
+### Run the container
 ```bash
-cd hailstorm-gem/resources
-docker build -t hailstorm-data-center-node:latest .
+docker run --rm -d --name hailstorm-load-agent hailstorm3/hailstorm-agent
 ```
 
 ### Hailstorm Configuration
 
-Copy the private key ``hailstorm-gem/resources/insecure`` to the project ``config`` directory.
+Copy the private key ``setup/data-center/insecure`` to the project ``config`` directory.
 ```bash
-cp hailstorm-gem/resources/insecure /path/to/project/config/insecure_key.pem
+cp setup/data-center/insecure /path/to/project/config/insecure_key.pem
 ```
 
 The ``:data_center`` symbol denotes a cluster of physical machines that are intended for load generation.
@@ -40,6 +39,8 @@ end
 ```
 
 ## Native Operating System
+
+If you want to build your own physical or virtual machines, then follow along.
 
 ### Public Key Authentication
 

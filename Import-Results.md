@@ -1,11 +1,4 @@
 
-## Create the Hailstorm project
-The Hailstorm project is created in the usual fashion. Start the VM, log in and create the project -
-```bash
-rvm use @hailstorm
-/vagrant/hailstorm-gem/bin/hailstorm -g /vagrant/hailstorm-gem only_reporting
-```
-
 ## Configuration
 Place your JMeter and data files in the project's ``jmeter`` directory and edit the project's ``config/environment.rb``.
 

@@ -21,7 +21,7 @@ hs > help
 
     terminate       Terminates load generation and target monitoring.
 
-    results         Operate on results to include, exclude or generate report
+    results         Include, exclude, export, import results or generate report
 
     purge           Purge specific or ALL data from database
 
@@ -121,6 +121,17 @@ Options
       export  [TEST]  Export the results as one or more JTL files.
                       Without a TEST argument, all successfully stopped tests
                       will be exported.
+      import  <FILE>  Import the results from FILE(.jtl). OPTS is a set of
+              [OPTS]  key value pairs, specified as key=value and multiple pairs
+                      are separated by whitespace. Known keys and when they are
+                      needed:
+                      jmeter=<plan name>     # required if there are multiple plans
+                      cluster=<cluster code> # required if there are multiple clusters
+                      exec=<test id>         # required if the data is to be imported
+                                               to an existing test cycle. `test id` is
+                                               the first column of the table displayed
+                                               by 'results'
+
 ```
 
 ### purge
