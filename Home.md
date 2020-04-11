@@ -22,10 +22,9 @@ The web application is recommended for most users. The setup takes one command:
 docker-compose up
 ```
 
-Once the containers have spun up, open your browser to [http://localhost:8080](http://localhost:8080). This will load the web application.
+Once the containers have spun up, open your browser to [http://localhost:8080](http://localhost:8080). This will load the web application. Follow the on screen instructions to get started with load generation.
 
-### Screenshot Gallery
-<a data-flickr-embed="true" data-footer="true" href="https://www.flickr.com/photos/50138912@N08/albums/72157713763445913" title="Hailstorm 5.0.0 Release"><img src="https://live.staticflickr.com/65535/49737531758_4a69c6dc49_z.jpg" width="640" height="480" alt="Hailstorm 5.0.0 Release"></a><script async src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
+![Hailstorm - New Project Wizard](https://3pillar-hailstorm-public.s3.amazonaws.com/screen-shots/Hailstorm-Web-5.0.0-New-Project-Wizard-800x600.png)
 
 ## CLI
 
