@@ -1,7 +1,6 @@
 Welcome to the ``hailstorm-sdk`` wiki!
 
-Hailstorm is a cloud-based load generation application capable of generating massive amounts of load on a test system and monitoring performance counters on test system components. Hailstorm uses Apache JMeter to generate the load on the system under test. The application provides a command-line interface (CLI) and web based user interface to configure the test environment, start tests, stop tests and generate reports. Behind the scenes, the application uses Amazon EC2 to create load agents. Hailstorm can also use
-docker containers, virtual machines or physical machines in a data center to access systems that are not available publicly.
+Hailstorm is a cloud-based load generation application capable of generating massive amounts of load on a test system and monitoring performance counters on test system components. Hailstorm uses Apache JMeter to generate the load on the system under test. The application provides a command-line interface (CLI) and web based user interface to configure the test environment, start tests, stop tests and generate reports. Behind the scenes, the application uses Amazon EC2 to create load agents. Hailstorm can also use docker containers, virtual machines or physical machines in a data center to access systems that are not available publicly.
 
 To know the motivation behind Hailstorm, check out the [Hailstorm overview](https://3pillarlabs.github.io/hailstorm-sdk/about/).
 
@@ -19,6 +18,7 @@ All releases from ``5.0.0`` onwards distribute ``docker-compose`` configuration 
 
 The web application is recommended for most users. The setup takes one command:
 ```bash
+cd hailstorm-web
 docker-compose up
 ```
 
