@@ -5,7 +5,8 @@ This is a quick tutorial on how to use the CLI, refer to the other pages for mor
 The recommended approach is to use ``docker-compose``. You need to have ``make`` on your system. This is present by default on most Linux and OSX machines. For Windows, try installing with
 [Chocolatey](https://chocolatey.org/): ``choco install make``.
 ```bash
-docker-compose -f docker-compose-cli.yml up -d
+cd hailstorm-cli
+docker-compose up -d
 make
 ```
 
@@ -14,28 +15,10 @@ This launches a container which shows a ``bash`` prompt:
 hailstorm@ab7ecdeac102:/hailstorm$
 ```
 
-The current directory on the host is mapped to ``/hailstorm`` in the container. Any files saved to this location in the container
-will persist across container restarts.
+:star2: ``make`` will wait for the database to be initialized. You may see messages such as 
+``Waiting for: tcp://hailstorm-db:3306`` a number of times before the bash prompt is shown. This is the expected behavior.
 
-:bulb: If you get errors in starting the container, try this:
-```bash
-# look up the docker network with _hailstorm at the end
-$ docker network ls
-feed5b25e720        bridge                     bridge              local
-d4039d1b2508        hailstorm_apps_dmz         bridge              local
-db062506a819        hailstorm_apps_hailstorm   bridge              local <-- this one
-# Instead of make, try:
-$ docker run \
-  -it \
-  --rm \
-  --network hailstorm_apps_hailstorm \
-  -e DATABASE_HOST=hailstorm-db \
-  -e HAILSTORM_WORKSPACE_ROOT=/hailstorm \
-  --mount type=bind,source=${PWD},target=/hailstorm \
-  --mount type=volume,source=hailstorm-home,target=/home \
-  hailstorm3/hailstorm-cli:1.0.0 dockerize -wait tcp://hailstorm-db:3306 \
-  bash -c 'chmod 777 /hailstorm && cd /hailstorm && su hailstorm'
-```
+The current directory on the host is mapped to ``/hailstorm`` in the container. Any files saved to this location in the container will persist across container restarts.
 
 ## Create your project
 Once the container starts, use the ``create_hailstorm_app`` utility to create a project.
