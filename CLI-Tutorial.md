@@ -21,10 +21,9 @@ hailstorm@ab7ecdeac102:/hailstorm$
 The current directory on the host is mapped to ``/hailstorm`` in the container. Any files saved to this location in the container will persist across container restarts.
 
 ## Create your project
-Once the container starts, use the ``create_hailstorm_app`` utility to create a project.
 
 ```bash
-hailstorm@ab7ecdeac102:/hailstorm$ create_hailstorm_app getting_started
+hailstorm@ab7ecdeac102:/hailstorm$ hailstorm getting_started
 ```
 
 This will create the following application directory structure and files -
@@ -45,19 +44,7 @@ getting_started/
 `-- vendor
 ```
 
-### First time install
-
-This needs to be done only once when a new project is created.
-```bash
-hailstorm@ab7ecdeac102:/hailstorm$ cd getting_started
-hailstorm@ab7ecdeac102:/hailstorm/getting_started$ bundle install
-```
-
-The dependencies should install within a few seconds.
-
 ## Start the CLI
-
-Subsequently, you can just start the CLI.
 
 ```bash
 hailstorm@ab7ecdeac102:/hailstorm$ cd getting_started
