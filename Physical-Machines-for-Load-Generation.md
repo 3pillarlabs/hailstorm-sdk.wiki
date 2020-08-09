@@ -17,9 +17,12 @@ docker run --rm -d --name hailstorm-load-agent hailstorm3/hailstorm-agent
 
 ### Hailstorm Configuration
 
-Copy the private key ``setup/data-center/insecure`` to the project ``config`` directory.
+Download or clone the [Hailstorm Site](https://github.com/3pillarlabs/hailstorm-site) repository.
+
+Copy the private key ``hailstorm-site/setup/data-center/insecure`` to the project ``config`` directory.
 ```bash
-cp setup/data-center/insecure /path/to/project/config/insecure_key.pem
+cp hailstorm-site/setup/data-center/insecure \
+   /path/to/project/config/insecure_key.pem
 ```
 
 The ``:data_center`` symbol denotes a cluster of physical machines that are intended for load generation.
@@ -64,7 +67,7 @@ ssh -vT -i config/hailstorm.pem <user>@<machine>
 
 ### Java
 
-Oracle Java 8 is needed for latest JMeter 3.2 (default version for Hailstorm). If you intend to use an older JMeter
+Oracle Java 8 is needed for latest JMeter 5.2.1 (default version for Hailstorm). If you intend to use an older JMeter
 version, check the JRE version requirement. This should be successful on each machine: ``java -version``
 
 ### JMeter
@@ -73,8 +76,8 @@ Untar your JMeter tarball and create a symbolic link ``jmeter`` in the home dire
 ```bash
 $ ls -l
 total 4
-drwxrwxr-x 7 ubuntu ubuntu 4096 May 22 19:52 apache-jmeter-3.2
-lrwxrwxrwx 1 ubuntu ubuntu   17 May 22 19:57 jmeter -> apache-jmeter-3.2
+drwxrwxr-x 7 ubuntu ubuntu 4096 May 22 19:52 apache-jmeter-5.2.1
+lrwxrwxrwx 1 ubuntu ubuntu   17 May 22 19:57 jmeter -> apache-jmeter-5.2.1
 ```
 
 #### Important Configuration Changes for JMeter
