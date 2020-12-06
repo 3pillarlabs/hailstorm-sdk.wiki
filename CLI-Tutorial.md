@@ -82,13 +82,13 @@ Hailstorm.application.config do |config|
       # and can optionally define a default value, in which case it is not necessary to redefine it here
       # map['ThreadGroup.num_threads'] = 10
     end
+  end
 
-    # EC2 configuration
-    config.clusters(:amazon_cloud) do |cluster|
-      cluster.access_key  = 'YOUR AWS ACCESS KEY'
-      cluster.secret_key  = 'YOUR AWS SECRET KEY'
-    end
 
+  # Cluster configuration
+  config.clusters(:amazon_cloud) do |cluster|
+    cluster.access_key  = 'YOUR AWS ACCESS KEY'
+    cluster.secret_key  = 'YOUR AWS SECRET KEY'
   end
 end
 ```
