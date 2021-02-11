@@ -8,6 +8,8 @@ The Web UI uses a single application notification system.
 - Errors show error details (if present). By default, the error details are collapsed, but they are displayed on clicking the expand icon.
 - Warning and Error message shave a close button.
 - All messages can be dismissed by clicking the 'x' icon.
+- Success and info messages are throttled, only a few shown at a time.
+- Errors and warnings are not throttled, show immediately.
 
 ## Using in a Component
 
